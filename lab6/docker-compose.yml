@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lab6
+      POSTGRES_PASSWORD: lab6
+      POSTGRES_DB: lab6
+    volumes:
+      - lab6_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab6", "-d", "lab6"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+asyncpg://lab6:lab6@postgres:5432/lab6
+      USE_DATALOADERS: "${USE_DATALOADERS:-1}"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  lab6_data:

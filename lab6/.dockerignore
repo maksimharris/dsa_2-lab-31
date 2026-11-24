@@ -1,0 +1,5 @@
+.git
+.venv
+tmp
+**/__pycache__
+*.docx
