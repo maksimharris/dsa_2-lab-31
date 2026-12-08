@@ -1,0 +1,8 @@
+{
+  "service_image_ids": [
+    "sha256:b46c4ae4a9fb1f838a98d5c9454d183cfab9c0dd5300d58ba5901a8f0935d45d",
+    "sha256:b46c4ae4a9fb1f838a98d5c9454d183cfab9c0dd5300d58ba5901a8f0935d45d",
+    "sha256:b46c4ae4a9fb1f838a98d5c9454d183cfab9c0dd5300d58ba5901a8f0935d45d"
+  ],
+  "python_version": "Python 3.12.16"
+}

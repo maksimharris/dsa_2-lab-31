@@ -1,0 +1,176 @@
+{
+  "database_version": "PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit",
+  "round_robin": [
+    "service1",
+    "service2",
+    "service3",
+    "service1",
+    "service2",
+    "service3",
+    "service1",
+    "service2",
+    "service3"
+  ],
+  "memory_counter": [
+    {
+      "instance_id": "service1",
+      "visits": 10
+    },
+    {
+      "instance_id": "service2",
+      "visits": 10
+    },
+    {
+      "instance_id": "service3",
+      "visits": 10
+    }
+  ],
+  "pool_after_stop": [
+    {
+      "available": true,
+      "host": "127.0.0.1",
+      "port": 15001
+    },
+    {
+      "available": false,
+      "host": "127.0.0.1",
+      "port": 15002
+    },
+    {
+      "available": true,
+      "host": "127.0.0.1",
+      "port": 15003
+    }
+  ],
+  "after_stop": [
+    "service1",
+    "service3",
+    "service1",
+    "service3",
+    "service1",
+    "service3"
+  ],
+  "pool_after_recovery": [
+    {
+      "available": true,
+      "host": "127.0.0.1",
+      "port": 15001
+    },
+    {
+      "available": true,
+      "host": "127.0.0.1",
+      "port": 15002
+    },
+    {
+      "available": true,
+      "host": "127.0.0.1",
+      "port": 15003
+    }
+  ],
+  "pool_management": "add/delete/duplicate/invalid: OK",
+  "postgres_counter": [
+    {
+      "instance_id": "service1",
+      "visits": 30
+    },
+    {
+      "instance_id": "service2",
+      "visits": 30
+    },
+    {
+      "instance_id": "service3",
+      "visits": 30
+    }
+  ],
+  "after_restart": [
+    {
+      "instance_id": "service1",
+      "visits": 30
+    },
+    {
+      "instance_id": "service2",
+      "visits": 30
+    },
+    {
+      "instance_id": "service3",
+      "visits": 30
+    }
+  ],
+  "parallel_increments": 90,
+  "advisory_lock": "contention and release: OK",
+  "job_observation_seconds": 120,
+  "job_completed_slots": [
+    [
+      1796668370,
+      "service3",
+      "2026-12-08 01:32:51.230277+07:00"
+    ],
+    [
+      1796668380,
+      "service1",
+      "2026-12-08 01:33:00.131279+07:00"
+    ],
+    [
+      1796668390,
+      "service2",
+      "2026-12-08 01:33:10.259487+07:00"
+    ],
+    [
+      1796668400,
+      "service3",
+      "2026-12-08 01:33:20.169794+07:00"
+    ],
+    [
+      1796668410,
+      "service1",
+      "2026-12-08 01:33:30.135667+07:00"
+    ],
+    [
+      1796668420,
+      "service2",
+      "2026-12-08 01:33:40.107784+07:00"
+    ],
+    [
+      1796668430,
+      "service1",
+      "2026-12-08 01:33:50.164243+07:00"
+    ],
+    [
+      1796668440,
+      "service2",
+      "2026-12-08 01:34:00.098730+07:00"
+    ],
+    [
+      1796668450,
+      "service2",
+      "2026-12-08 01:34:10.071127+07:00"
+    ],
+    [
+      1796668460,
+      "service3",
+      "2026-12-08 01:34:20.105323+07:00"
+    ],
+    [
+      1796668470,
+      "service3",
+      "2026-12-08 01:34:30.075860+07:00"
+    ],
+    [
+      1796668480,
+      "service3",
+      "2026-12-08 01:34:40.087564+07:00"
+    ]
+  ],
+  "stopped_job_winner": "service1",
+  "jobs_after_winner_stop": [
+    [
+      1796668500,
+      "service3"
+    ],
+    [
+      1796668510,
+      "service3"
+    ]
+  ],
+  "status": "passed"
+}

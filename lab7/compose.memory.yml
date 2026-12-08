@@ -1,0 +1,14 @@
+# Учебный этап: отдельный счётчик в памяти каждого процесса.
+services:
+  service1:
+    environment:
+      COUNTER_MODE: memory
+      ENABLE_JOB: "0"
+  service2:
+    environment:
+      COUNTER_MODE: memory
+      ENABLE_JOB: "0"
+  service3:
+    environment:
+      COUNTER_MODE: memory
+      ENABLE_JOB: "0"

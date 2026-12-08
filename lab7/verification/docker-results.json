@@ -1,0 +1,130 @@
+{
+  "round_robin": [
+    "service1",
+    "service2",
+    "service3",
+    "service1",
+    "service2",
+    "service3",
+    "service1",
+    "service2",
+    "service3"
+  ],
+  "memory_counter": [
+    {
+      "instance_id": "service1",
+      "visits": 10
+    },
+    {
+      "instance_id": "service2",
+      "visits": 10
+    },
+    {
+      "instance_id": "service3",
+      "visits": 10
+    }
+  ],
+  "pool_after_stop": [
+    {
+      "available": true,
+      "host": "service1",
+      "port": 5001
+    },
+    {
+      "available": false,
+      "host": "service2",
+      "port": 5002
+    },
+    {
+      "available": true,
+      "host": "service3",
+      "port": 5003
+    }
+  ],
+  "after_stop": [
+    "service1",
+    "service3",
+    "service1",
+    "service3",
+    "service1",
+    "service3"
+  ],
+  "pool_after_recovery": [
+    {
+      "available": true,
+      "host": "service1",
+      "port": 5001
+    },
+    {
+      "available": true,
+      "host": "service2",
+      "port": 5002
+    },
+    {
+      "available": true,
+      "host": "service3",
+      "port": 5003
+    }
+  ],
+  "pool_management": "delete/add: OK",
+  "postgres_counter": [
+    {
+      "instance_id": "service1",
+      "visits": 30
+    },
+    {
+      "instance_id": "service2",
+      "visits": 30
+    },
+    {
+      "instance_id": "service3",
+      "visits": 30
+    }
+  ],
+  "after_restart": [
+    {
+      "instance_id": "service1",
+      "visits": 30
+    },
+    {
+      "instance_id": "service2",
+      "visits": 30
+    },
+    {
+      "instance_id": "service3",
+      "visits": 30
+    }
+  ],
+  "database_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "job_observation_seconds": 120,
+  "job_completed_slots": [
+    "1796668960|service1|2026-12-07 18:42:40.030211+00",
+    "1796668970|service3|2026-12-07 18:42:50.025205+00",
+    "1796668980|service2|2026-12-07 18:43:00.046642+00",
+    "1796668990|service1|2026-12-07 18:43:10.024017+00",
+    "1796669000|service2|2026-12-07 18:43:20.028034+00",
+    "1796669010|service2|2026-12-07 18:43:30.023804+00",
+    "1796669020|service1|2026-12-07 18:43:40.022239+00",
+    "1796669030|service3|2026-12-07 18:43:50.022792+00",
+    "1796669040|service1|2026-12-07 18:44:00.036405+00",
+    "1796669050|service1|2026-12-07 18:44:10.02784+00",
+    "1796669060|service3|2026-12-07 18:44:20.022936+00"
+  ],
+  "stopped_job_winner": "service2",
+  "stop_completed_slot": 1796669080,
+  "jobs_after_winner_stop": [
+    "1796669090|service3",
+    "1796669100|service1"
+  ],
+  "published_ports": {
+    "balancer": [
+      {
+        "mode": "ingress",
+        "target": 8000,
+        "published": "8000",
+        "protocol": "tcp"
+      }
+    ]
+  },
+  "status": "passed"
+}
