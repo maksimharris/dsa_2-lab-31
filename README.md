@@ -41,3 +41,5 @@ python -m pytest -q
 - BPMN [исходник](docs/receiving.bpmn) · [изображение](docs/receiving.png)
 - UML [исходник](docs/states.puml) · [изображение](docs/states.png)
 - [Состояния и таблица переходов](docs/transitions.md)
+
+Замер CI: в этом PR используются параллельные jobs и pip-кэш, сохранённый в main.
