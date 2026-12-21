@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: rgz
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -19,8 +23,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
+            rgz/requirements.txt
+            rgz/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: ruff check app scripts tests
 
@@ -50,8 +54,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
+            rgz/requirements.txt
+            rgz/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m scripts.create_schema
       - run: python -m pytest -q
