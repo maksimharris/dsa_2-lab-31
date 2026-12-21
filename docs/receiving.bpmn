@@ -49,8 +49,8 @@
     </bpmn:startEvent>
     <bpmn:exclusiveGateway id="Merge" gatewayDirection="Converging">
       <bpmn:incoming>Flow_1</bpmn:incoming>
-      <bpmn:outgoing>Flow_2</bpmn:outgoing>
       <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:receiveTask id="SubmitTask" name="Получить накладную" messageRef="Submit">
       <bpmn:incoming>Flow_2</bpmn:incoming>
