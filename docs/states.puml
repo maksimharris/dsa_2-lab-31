@@ -1,0 +1,25 @@
+@startuml
+hide empty description
+state "Черновик" as draft
+state "Проверка накладной" as review
+state "Проверки товара" as inspection
+state "Приёмка подтверждена" as accepted
+state "Оприходована" as received
+state "Отклонена" as rejected
+state "Закрыта" as cancelled
+[*] --> draft : create [данные валидны]
+draft --> review : submit [данные валидны]
+review --> draft : request_changes [есть ошибки]
+draft --> cancelled : expire [48 часов по BPMN]
+draft --> cancelled : cancel [отзыв]
+review --> cancelled : cancel [отзыв]
+review --> inspection : start_inspection [накладная верна]
+inspection --> inspection : record_quantity [количество ещё не записано]
+inspection --> inspection : record_quality [качество ещё не записано]
+inspection --> accepted : accept [оба результата есть; количество совпало и товар годен]
+inspection --> rejected : reject [оба результата есть; расхождение или брак]
+accepted --> received : post_receipt [есть ссылка на документ]
+received --> [*]
+rejected --> [*]
+cancelled --> [*]
+@enduml
