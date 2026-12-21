@@ -24,7 +24,7 @@ def main():
             status, health = request("/health")
             if status == 200 and health == {"status": "ok", "db": "ok"}:
                 break
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError, ConnectionError):
             if time.monotonic() >= deadline:
                 raise
         if time.monotonic() >= deadline:
